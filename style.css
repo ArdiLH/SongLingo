@@ -1592,194 +1592,617 @@ aside {
 }
 
 
+
 /* ==========================================
-   SONGLINGO - FIX OVERLAPPING LEARNING MODAL
-   ========================================== */
+   SONGLINGO - FINAL RESPONSIVE FIX
+   Modal belajar, YouTube, lirik, dan HP
+========================================== */
+
+/* MODAL OVERLAY */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .58);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.ov.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* MODAL DASAR */
+.sheet {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  transform: translateY(20px);
+  transition: transform .3s ease;
+}
+
+.ov.open .sheet {
+  transform: translateY(0);
+}
+
+.sheet.wide {
+  width: min(1100px, 96vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+/* HEADER MODAL */
+.sheet .sh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.sheet .sh h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sheet .sh p {
+  color: var(--mut);
+  font-size: 14px;
+}
+
+/* DESKTOP LEARNING LAYOUT */
+.sheet.wide .lw {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* PANEL KIRI */
+.sheet.wide .lw > aside {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* KOTAK YOUTUBE */
+.sheet.wide .pl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  min-height: 170px;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.sheet.wide .pl > div {
+  width: 100%;
+  min-width: 0;
+}
+
+.sheet.wide .pl iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sheet.wide .pl #yt {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.sheet.wide .pl #yt iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* INPUT LINK YOUTUBE */
+.sheet.wide .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.sheet.wide .row input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.sheet.wide .row button {
+  flex: 0 0 auto;
+}
+
+.sheet.wide .lk {
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* CHECKBOX */
+.sheet.wide .tg {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 10px;
+}
+
+.sheet.wide .tg label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.sheet.wide .tg input[type="checkbox"] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* PANEL LIRIK DESKTOP */
+.sheet.wide .ls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  max-height: 65vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 6px 20px 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* BARIS LIRIK */
+.sheet.wide .ln {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.sheet.wide .ln.on {
+  background: var(--hl);
+  border-color: var(--ln);
+  transform: none;
+}
+
+.sheet.wide .ln .en {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.65;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.sheet.wide .ln .id {
+  display: block;
+  margin: 0;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sheet.wide .ls.hide .id {
+  display: none;
+}
+
+/* KATA YANG BISA DIKLIK */
+.sheet.wide .ln .w {
+  display: inline;
+  padding: 0 1px;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #aaa;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* MODE ISI KATA */
+.sheet.wide .bk {
+  max-width: 100%;
+  min-width: 2ch;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font: inherit;
+  font-weight: 700;
+}
+
+.sheet.wide .bk.ok {
+  color: #16a34a;
+  border-color: #16a34a;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
 
 @media (max-width: 700px) {
 
-  /* Modal */
+  .ov {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
   .sheet.wide {
-    display: flex !important;
-    flex-direction: column !important;
-    height: 92dvh !important;
-    max-height: 92dvh !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    padding: 20px 16px !important;
-    box-sizing: border-box !important;
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 92vh;
+    height: 92dvh;
+    max-height: 92vh;
+    max-height: 92dvh;
+    padding: 18px 16px 30px;
+    margin: 0;
+    border-radius: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
-  /* Header lagu */
-  .sheet.wide > .sh {
-    position: relative !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    margin-bottom: 20px !important;
+  /* HEADER */
+  .sheet.wide .sh {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 18px;
   }
 
-  /* Area utama: satu kolom */
+  .sheet.wide .sh h2 {
+    font-size: 21px;
+  }
+
+  .sheet.wide .sh p {
+    font-size: 13px;
+  }
+
+  /* SUSUNAN VERTIKAL */
   .sheet.wide .lw {
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    gap: 0 !important;
-    overflow: visible !important;
-    position: relative !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    overflow: visible;
   }
 
-  /* Panel kiri: pemutar + pengaturan */
+  /* PANEL YOUTUBE DAN CHECKBOX */
   .sheet.wide .lw > aside {
-    display: flex !important;
-    flex-direction: column !important;
-    position: relative !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 14px !important;
+    display: flex;
+    position: relative;
+    top: auto;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 
-  /* Kotak YouTube */
+  /* KOTAK LINK YOUTUBE */
   .sheet.wide .pl {
-    display: block !important;
-    position: relative !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 150px !important;
-    max-height: none !important;
-    overflow: hidden !important;
-    margin: 0 !important;
-    padding: 16px !important;
-    box-sizing: border-box !important;
-    border-radius: 15px !important;
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 165px;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 0;
+    padding: 15px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-sizing: border-box;
   }
 
-  /* Baris link YouTube */
+  .sheet.wide .pl > div {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .sheet.wide .pl #yt {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .sheet.wide .pl #yt iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* INPUT YOUTUBE */
   .sheet.wide .pl .row {
-    display: flex !important;
-    width: 100% !important;
-    align-items: center !important;
-    gap: 7px !important;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 7px;
+    margin: 10px 0;
   }
 
   .sheet.wide .pl .row input {
-    flex: 1 !important;
-    width: 0 !important;
-    min-width: 0 !important;
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    font-size: 12px;
   }
 
-  /* Checkbox pengaturan */
+  .sheet.wide .pl .row button {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+
+  /* CHECKBOX TIDAK BOLEH BERTUMPUK */
   .sheet.wide .tg {
-    display: flex !important;
-    flex-direction: column !important;
-    position: relative !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    gap: 12px !important;
-    margin: 0 !important;
-    padding: 2px 0 18px !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-    background: transparent !important;
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 2px 0 18px;
+    overflow: visible;
+    box-sizing: border-box;
   }
 
   .sheet.wide .tg label {
-    display: flex !important;
-    align-items: center !important;
-    position: relative !important;
-    gap: 9px !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 22px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1.5 !important;
-    white-space: normal !important;
+    display: flex;
+    position: relative;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    height: auto;
+    min-height: 23px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    font-size: 13px;
+    white-space: normal;
   }
 
   .sheet.wide .tg input[type="checkbox"] {
-    flex: 0 0 16px !important;
-    width: 16px !important;
-    height: 16px !important;
-    margin: 0 !important;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
   }
 
-  /* AREA LIRIK */
+  /* PANEL LIRIK - MENGALIR DI BAWAH CHECKBOX */
   .sheet.wide .ls {
-    display: block !important;
-    position: relative !important;
-    inset: auto !important;
-    float: none !important;
-    flex: 0 0 auto !important;
-    clear: both !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    margin: 0 !important;
-    padding: 0 0 30px !important;
-    transform: none !important;
-    box-sizing: border-box !important;
-    background: transparent !important;
+    display: flex;
+    position: relative;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    float: none;
+    clear: both;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0 0 35px;
+    overflow: visible;
+    transform: none;
+    box-sizing: border-box;
+    background: transparent;
   }
 
-  /* Setiap baris lirik */
+  /* BARIS LIRIK */
   .sheet.wide .ln {
-    display: block !important;
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 0 10px !important;
-    padding: 13px 12px !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-    border-radius: 10px !important;
+    display: block;
+    position: relative;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 9px;
+    overflow: visible;
+    box-sizing: border-box;
+    border-radius: 10px;
   }
 
-  /* Teks Inggris */
+  /* TEKS INGGRIS */
   .sheet.wide .ln .en {
-    display: block !important;
-    position: relative !important;
-    margin: 0 0 5px !important;
-    font-size: 16px !important;
-    line-height: 1.7 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0 0 5px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
   }
 
-  /* Terjemahan */
+  /* TERJEMAHAN */
   .sheet.wide .ln .id {
-    display: block !important;
-    position: relative !important;
-    margin: 0 !important;
-    font-size: 13px !important;
-    line-height: 1.6 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--mut);
   }
 
-  /* Baris aktif */
+  /* LIRIK AKTIF */
   .sheet.wide .ln.on {
-    background: #f2f2f2 !important;
+    background: var(--hl);
+    border-color: var(--ln);
+    transform: none;
   }
 
-  /* Mode sembunyikan terjemahan */
+  /* SEMBUNYIKAN TERJEMAHAN */
   .sheet.wide .ls.hide .id {
-    display: none !important;
+    display: none;
   }
 
+  /* TOMBOL KATA */
+  .sheet.wide .ln .w {
+    display: inline;
+    padding: 0 1px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    text-decoration-color: #aaa;
+    text-underline-offset: 3px;
+  }
+
+  /* INPUT KATA KOSONG */
+  .sheet.wide .bk {
+    max-width: 100%;
+    font-size: 16px;
+  }
 }
+
+/* HP KECIL */
+@media (max-width: 380px) {
+
+  .sheet.wide {
+    padding: 16px 13px 25px;
+  }
+
+  .sheet.wide .sh h2 {
+    font-size: 19px;
+  }
+
+  .sheet.wide .ln .en {
+    font-size: 15px;
+  }
+
+  .sheet.wide .ln .id {
+    font-size: 12px;
+  }
+
+  .sheet.wide .pl {
+    min-height: 155px;
+    padding: 12px;
+  }
+}
+
+/* KURANGI ANIMASI JIKA DIMINTA PERANGKAT */
+@media (prefers-reduced-motion: reduce) {
+  .ov,
+  .sheet,
+  .sheet.wide .ln {
+    transition: none;
+  }
+}
+
 
