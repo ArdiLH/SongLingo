@@ -1049,3 +1049,60 @@ aside {
 }
 
 }
+
+
+/* THEME BUTTON */
+#th {
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 19px;
+  line-height: 1;
+  transition: background .2s, transform .2s;
+}
+
+#th:hover {
+  background: var(--soft);
+  transform: rotate(-12deg);
+}
+
+@media (max-width: 860px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 5px;
+    padding: 12px 4vw;
+  }
+
+  .nav nav button {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .logo {
+    font-size: 14px;
+    white-space: nowrap;
+    gap: 5px;
+  }
+
+  .logo i {
+    width: 25px;
+    height: 25px;
+  }
+
+  .nr {
+    gap: 6px;
+  }
+
+  #th {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .nr .pill {
+    padding: 8px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
