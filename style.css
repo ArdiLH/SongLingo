@@ -1778,5 +1778,20 @@ aside {
   }
 }
 
+/* TEMPORARY DEBUG - SONG SECTION */
+.rv {
+  opacity: 1 !important;
+  transform: none !important;
+}
 
+#track {
+  display: flex !important;
+  visibility: visible !important;
+  min-height: 100px;
+}
+
+#track .em {
+  display: block !important;
+  visibility: visible !important;
+}
 
