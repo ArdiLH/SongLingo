@@ -264,7 +264,7 @@ h1 {
   color: #fff;
   border-radius: 22px;
   padding: 10px 10px 16px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45);
+  box-shadow: none;
   animation: fl 6s ease-in-out infinite;
   transform: rotate(var(--r)) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
   animation-name: fl;
@@ -1048,8 +1048,6 @@ aside {
   }
 }
 
-}
-
 
 /* THEME BUTTON */
 #th {
@@ -1238,18 +1236,18 @@ aside {
   }
 
   /* HERO ILLUSTRATION */
-  .vis {
-    position: relative !important;
-    display: block;
-    width: 100%;
-    max-width: 430px;
-    height: 270px;
-    min-height: 270px;
-    margin: 0 auto;
-    overflow: hidden;
-    transform: none !important;
-    box-sizing: border-box;
-  }
+.vis {
+  position: relative !important;
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: 350px;
+  min-height: 350px;
+  margin: 0 auto;
+  overflow: visible;
+  transform: none !important;
+  box-sizing: border-box;
+}
 
   .hcard {
     position: absolute !important;
@@ -1397,8 +1395,8 @@ aside {
   }
 
   .vis {
-    height: 240px;
-    min-height: 240px;
+    height: 310px;
+    min-height: 310px;
   }
 
   .hcard {
