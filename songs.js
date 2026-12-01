@@ -3,7 +3,7 @@ window.MY_SONGS = [
   {
     title: 'Cupid (Twin version)',
     artist: 'FIFTY FIFTY',
-    level: 'Beginner',
+    genre: 'K-Pop',
     cover: 'img/cupid.png',
     lyrics: `La, la, la, la-la-la
 La, la-la-la, la, la-la-la
@@ -14,49 +14,19 @@ I guess I should take it as a sign
 I'm feelin' lonely (lonely)
 Oh, I wish I'd find a lover that could hold me (hold me)
 Now I'm cryin' in my room
-So skeptical of love (say what you say, but I want it more)
+So skeptical of love
 But still, I want it more, more, more
 I gave a second chance to Cupid
 But now I'm left here feelin' stupid
 Oh, the way he makes me feel that love isn't real
-Cupid is so dumb
-I look for his arrows every day (ah)
-I guess he got lost or flew away (ah)
-Waiting around is a waste (waste)
-Been countin' the days since November
-Is lovin' as good as they say? (Ooh-ah, ah)
-Now I'm so lonely (lonely)
-Oh, I wish I'd find a lover that could hold me (hold me)
-Now I'm cryin' in my room
-So skeptical of love (say what you say, but I want it more)
-But still, I want it more, more, more
-I gave a second chance to Cupid
-But now I'm left here feelin' stupid
-Oh, the way he makes me feel that love isn't real
-Cupid is so dumb
-Hopeless girl is seekin'
-Someone who will share this feelin'
-I'm a fool
-A fool for love, a fool for love
-I gave a second chance to Cupid
-But now I'm left here feelin' stupid
-Oh, the way he makes me feel that love isn't real
-Cupid is so dumb
-I gave a second chance to Cupid (hopeless girl is seekin' someone)
-But now I'm left here feelin' stupid (who will share this feelin')
-Oh, the way he makes me feel that love isn't real (I'm a fool)
-Cupid is so dumb (a fool for love, a fool for love)`
+Cupid is so dumb`
   },
   {
     title: 'Sofia',
     artist: 'Clairo',
-    level: 'Beginner',
+    genre: 'Indie Pop',
     cover: 'img/clairo.png',
     lyrics: `I think we could do it if we tried
-If only to say you're mine
-Sofia, know that you and I
-Shouldn't feel like a crime
-I think we could do it if we tried
 If only to say you're mine
 Sofia, know that you and I
 Shouldn't feel like a crime
@@ -65,14 +35,6 @@ But, oh my God, I think I'm in love with you
 Standing here alone now
 Think that we can drive around
 I just wanna say
-How I love you with your hair down
-Baby, you don't gotta fight
-I'll be here 'til the end of time
-Wishing that you were mine
-Pull you in, it's alright
-I think we could do it if we tried
-If only to say you're mine
-Sofia, know that you and I
-Shouldn't feel like a crime`
+How I love you with your hair down`
   }
 ];
