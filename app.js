@@ -254,39 +254,52 @@ function learn(s) {
 }
 
 
-function act(i) {
-  if (i < 0) return;
 
-  const old = $('.ln.on');
-  if (old && Number(old.dataset.i) === i) return;
+/* ---------- YOUTUBE PLAYER ---------- */
 
-  if (old) old.classList.remove('on');
+function yt(id) {
+  const go = () => {
+    if (!window.YT || !YT.Player) return;
 
-  const current = $(`.ln[data-i="${i}"]`);
+    const pl = $('#pl');
+    if (!pl) return;
 
-  if (current) {
-    current.classList.add('on');
+    pl.innerHTML = '<div id="ytplayer"></div>';
 
-    // Scroll mengikuti posisi lirik di dalam modal.
-    const modal = $('.sheet.wide');
+    try {
+      if (P) P.destroy();
+    } catch {}
 
-    if (modal && window.innerWidth <= 700) {
-      const lineTop = current.getBoundingClientRect().top;
-      const modalTop = modal.getBoundingClientRect().top;
+    P = new YT.Player('ytplayer', {
+      width: '100%',
+      height: '220',
+      videoId: id,
+      playerVars: {
+        autoplay: 1,
+        rel: 0
+      },
+      events: {
+        onReady: () => {
+          clearInterval(tm);
 
-      modal.scrollBy({
-        top: lineTop - modalTop - 100,
-        behavior: 'smooth'
-      });
-    } else {
-      current.scrollIntoView({
-        block: 'center',
-        behavior: 'smooth'
-      });
-    }
-  }
-}
+          tm = setInterval(() => {
+            if (!P || !cur || !cur.sync) return;
 
+            const time = P.getCurrentTime();
+            let index = -1;
+
+            cur.lines.forEach((line, i) => {
+              if (line.t != null && line.t <= time) {
+                index = i;
+              }
+            });
+
+            if (index >= 0) act(index);
+          }, 300);
+        }
+      }
+    });
+  };
 
   if (window.YT && YT.Player) {
     go();
@@ -301,6 +314,7 @@ function act(i) {
     }
   }
 }
+
 
 /* ---------- KOSAKATA ---------- */
 
