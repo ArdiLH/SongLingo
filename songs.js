@@ -51,7 +51,7 @@ Cupid is so dumb (a fool for love, a fool for love)`
     title: 'Sofia',
     artist: 'Clairo',
     level: 'Beginner',
-    cover: 'img/cupid.png',
+    cover: 'img/clairo.png',
     lyrics: `I think we could do it if we tried
 If only to say you're mine
 Sofia, know that you and I
