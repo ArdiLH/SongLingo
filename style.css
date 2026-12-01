@@ -1591,3 +1591,195 @@ aside {
   }
 }
 
+
+/* ==========================================
+   SONGLINGO - FIX OVERLAPPING LEARNING MODAL
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  /* Modal */
+  .sheet.wide {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 92dvh !important;
+    max-height: 92dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 20px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Header lagu */
+  .sheet.wide > .sh {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Area utama: satu kolom */
+  .sheet.wide .lw {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+
+  /* Panel kiri: pemutar + pengaturan */
+  .sheet.wide .lw > aside {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+
+  /* Kotak YouTube */
+  .sheet.wide .pl {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 150px !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+  }
+
+  /* Baris link YouTube */
+  .sheet.wide .pl .row {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+
+  .sheet.wide .pl .row input {
+    flex: 1 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Checkbox pengaturan */
+  .sheet.wide .tg {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 2px 0 18px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+  }
+
+  .sheet.wide .tg label {
+    display: flex !important;
+    align-items: center !important;
+    position: relative !important;
+    gap: 9px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+  }
+
+  .sheet.wide .tg input[type="checkbox"] {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+  }
+
+  /* AREA LIRIK */
+  .sheet.wide .ls {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    flex: 0 0 auto !important;
+    clear: both !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 0 30px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+  }
+
+  /* Setiap baris lirik */
+  .sheet.wide .ln {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 10px !important;
+    padding: 13px 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    border-radius: 10px !important;
+  }
+
+  /* Teks Inggris */
+  .sheet.wide .ln .en {
+    display: block !important;
+    position: relative !important;
+    margin: 0 0 5px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Terjemahan */
+  .sheet.wide .ln .id {
+    display: block !important;
+    position: relative !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Baris aktif */
+  .sheet.wide .ln.on {
+    background: #f2f2f2 !important;
+  }
+
+  /* Mode sembunyikan terjemahan */
+  .sheet.wide .ls.hide .id {
+    display: none !important;
+  }
+
+}
+
