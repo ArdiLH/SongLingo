@@ -978,82 +978,29 @@ aside {
   transform: translate(-50%, 0);
 }
 
-/* =========================
-   RESPONSIVE TABLET & MOBILE
-========================= */
 
-@media (max-width: 860px) {
-
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding: 45px 6vw 35px;
-    gap: 30px;
-  }
-
-  h1 {
-    font-size: clamp(40px, 9vw, 58px);
-  }
-
-  .vis {
-    height: 340px;
-  }
-
-  .hcard {
-    width: 190px;
-  }
-
-  .hcard.a {
-    left: 5%;
-    top: 45px;
-  }
-
-  .hcard.b {
-    right: 3%;
-    top: 0;
-  }
-
-  .badge {
-    left: 42%;
-    width: 85px;
-    height: 85px;
-  }
-
-  .sec {
-    padding: 45px 6vw 25px;
-  }
-
-  .lw {
-    grid-template-columns: 1fr;
-  }
-
-  aside {
-    position: static;
-  }
-
-  .nav nav a {
-    display: none;
-  }
-
-  .nr .pill {
-    padding: 9px 14px;
-  }
-
-  .ls {
-    max-height: 50vh;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-
+/* MOBILE NAVIGATION IMPROVEMENT */
+@media (max-width: 600px) {
   .nav {
-    padding: 10px 5vw;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 4vw;
+  }
+
+  .nav nav {
+    gap: 0;
+    min-width: 0;
+  }
+
+  .nav nav button {
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .logo {
-    font-size: 16px;
+    font-size: 14px;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .logo i {
@@ -1061,112 +1008,44 @@ aside {
     height: 25px;
   }
 
-  .ic {
-    width: 36px;
-    height: 36px;
-  }
-
   .nr {
     gap: 7px;
+    min-width: 0;
+  }
+
+  .ic {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    font-size: 15px;
   }
 
   .nr .pill {
+    padding: 8px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+  }
+
+  .logo {
     font-size: 12px;
-    padding: 8px 11px;
   }
 
-  .hero {
-    padding-top: 35px;
-    gap: 20px;
+  .nr {
+    gap: 5px;
   }
 
-  h1 {
-    font-size: clamp(38px, 10vw, 48px);
-  }
-
-  .hc p {
-    font-size: 14px;
-    margin: 15px 0;
-  }
-
-  .stats {
-    gap: 24px;
-    margin-top: 24px;
-    padding-top: 16px;
-  }
-
-  .stats b {
-    font-size: 24px;
-  }
-
-  .stats small {
+  .nr .pill {
     font-size: 10px;
-  }
-
-  .vis {
-    height: 290px;
-  }
-
-  .hcard {
-    width: 165px;
-    border-radius: 18px;
-  }
-
-  .hcard h4 {
-    font-size: 13px;
-  }
-
-  .hcard span {
-    font-size: 10px;
-  }
-
-  .badge {
-    width: 72px;
-    height: 72px;
-    left: 42%;
-  }
-
-  .mq div {
-    font-size: 18px;
-    gap: 30px;
-  }
-
-  .mq span:after {
-    margin-left: 30px;
-  }
-
-  .sc {
-    width: 230px;
-  }
-
-  .sheet {
-    padding: 18px;
-    border-radius: 18px;
-  }
-
-  .res {
-    grid-template-columns: 1fr;
+    padding: 8px 7px;
   }
 }
 
-/* =========================
-   ACCESSIBILITY
-========================= */
-
-.art.ph:after {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .rv {
-    opacity: 1;
-    transform: none;
-  }
 }
