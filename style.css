@@ -1106,3 +1106,308 @@ aside {
   }
 }
 
+/* =========================================
+   SONGLINGO - MOBILE RESPONSIVE FIX
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  /* HEADER */
+  .nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    box-sizing: border-box;
+  }
+
+  .nav nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav nav a {
+    display: none;
+  }
+
+  .nav nav button {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .logo {
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 5px;
+  }
+
+  .logo i {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .nr {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  #th {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .nr .pill {
+    padding: 9px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /* HERO */
+  .hero {
+    display: flex !important;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    padding: 45px 24px 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .hc {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hc h1 {
+    font-size: clamp(38px, 10vw, 52px);
+    line-height: 1.03;
+    letter-spacing: -2px;
+    overflow-wrap: normal;
+  }
+
+  .hc > p {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btns .pill {
+    font-size: 14px;
+    padding: 13px 17px;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-top: 28px;
+    padding-top: 20px;
+    box-sizing: border-box;
+  }
+
+  .stats > div {
+    min-width: 0;
+  }
+
+  .stats b {
+    font-size: 27px;
+  }
+
+  .stats small {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* HERO ILLUSTRATION */
+  .vis {
+    position: relative !important;
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: 270px;
+    min-height: 270px;
+    margin: 0 auto;
+    overflow: hidden;
+    transform: none !important;
+    box-sizing: border-box;
+  }
+
+  .hcard {
+    position: absolute !important;
+    width: 165px !important;
+    max-width: 48%;
+    box-sizing: border-box;
+    transform: rotate(-6deg) !important;
+  }
+
+  .hcard .art {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  .hcard h4 {
+    font-size: 13px;
+  }
+
+  .hcard span {
+    font-size: 10px;
+  }
+
+  .hcard.b {
+    top: 12px !important;
+    right: 15px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: rotate(7deg) !important;
+  }
+
+  .hcard.a {
+    top: 58px !important;
+    left: 15px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: rotate(-6deg) !important;
+  }
+
+  .badge {
+    position: absolute !important;
+    top: 0 !important;
+    left: 43% !important;
+    right: auto !important;
+    z-index: 5;
+    width: 68px;
+    height: 68px;
+  }
+
+  .st {
+    display: none;
+  }
+
+  /* MARQUEE */
+  .mq {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  /* SONG SECTION */
+  .sec {
+    padding: 45px 24px;
+    overflow: hidden;
+  }
+
+  .sec h2 {
+    font-size: 28px;
+  }
+
+  .chips {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+  }
+
+  .car {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .sc {
+    width: 250px;
+    flex-shrink: 0;
+  }
+
+  .ar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 30px 24px;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+}
+
+/* HP KECIL */
+@media (max-width: 380px) {
+
+  .nav {
+    padding: 10px 12px;
+    gap: 5px;
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+
+  .logo i {
+    width: 23px;
+    height: 23px;
+  }
+
+  .nav nav button {
+    font-size: 10px;
+  }
+
+  .nr .pill {
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  .hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hc h1 {
+    font-size: 38px;
+  }
+
+  .vis {
+    height: 240px;
+    min-height: 240px;
+  }
+
+  .hcard {
+    width: 145px !important;
+  }
+
+  .stats b {
+    font-size: 24px;
+  }
+
+}
+
