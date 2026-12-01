@@ -11,6 +11,7 @@ window.MY_SONGS = [
     title: 'Cupid (Twin version)',
     artist: 'FIFTY FIFTY',
     level: 'Beginner',
+    cover: 'img/lagu1.jpg',
     lyrics: `La, la, la, la-la-la
 La, la-la-la, la, la-la-la
 A hopeless romantic all my life
