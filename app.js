@@ -7,9 +7,9 @@ let cur,P,tm,blank=false,filter='Semua';
 
 /* ---------- Lagu: dari songs.js + yang disimpan di browser ---------- */
 let SONGS=[];
-const mk=(title,artist,level,txt,own)=>{let sync=false;const lines=txt.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);if(m){sync=true;l=m[3]}const[en,id]=l.split('|').map(x=>x.trim());const o=id?{en,id}:{en};if(m)o.t=+m[1]*60+ +m[2];return o}).filter(l=>l.en);return{title,artist,level:level||'Beginner',h:(title.length*47)%360,own,sync,lines}};
+const mk=(title,artist,level,txt,own,cover)=>{let sync=false;const lines=txt.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);if(m){sync=true;l=m[3]}const[en,id]=l.split('|').map(x=>x.trim());const o=id?{en,id}:{en};if(m)o.t=+m[1]*60+ +m[2];return o}).filter(l=>l.en);return{title,artist,cover,level:level||'Beginner',h:(title.length*47)%360,own,sync,lines}};
 const mine=()=>ld('mine',[]);
-const all=()=>[...(window.MY_SONGS||[]).map(s=>mk(s.title,s.artist,s.level,s.lyrics)),...mine().map((s,i)=>mk(s.title,s.artist,s.level,s.lyrics,i+1))];
+const all=()=>[...(window.MY_SONGS||[]).map(s=>mk(s.title,s.artist,s.level,s.lyrics,0,s.cover)),...mine().map((s,i)=>mk(s.title,s.artist,s.level,s.lyrics,i+1))];
 
 /* ---------- Terjemahan (dengan cache) ---------- */
 async function tr(t){const c=ld('tr',{});if(c[t])return c[t];let r;
@@ -23,7 +23,7 @@ async function transAll(s){const q=s.lines.filter(l=>!l.id);let i=0;
 function drawSongs(){SONGS=all();$('#sl').textContent=SONGS.length;const L=['Semua','Beginner','Intermediate','Advanced'];
  $('#chips').innerHTML=L.map(x=>`<button class="chip ${x==filter?'on':''}" data-ch="${x}">${x}</button>`).join('');
  const it=SONGS.map((s,i)=>({s,i})).filter(({s})=>filter=='Semua'||s.level==filter);
- $('#track').innerHTML=it.length?it.map(({s,i})=>`<button class="sc" data-b="${i}"><div class="art" style="--h:${s.h};position:relative"><span class="tag">${esc(s.level)}</span></div><h3>${esc(s.title)}</h3><small>${esc(s.artist)}</small></button>`).join(''):'<p class="em">Belum ada lagu. Klik “+ Lirik sendiri” untuk menambah, atau isi file songs.js.</p>'}
+ $('#track').innerHTML=it.length?it.map(({s,i})=>`<button class="sc" data-b="${i}"><div class="art${s.cover?' ph':''}" style="--h:${s.h};position:relative${s.cover?`;background:url('${esc(s.cover)}') center/cover`:''}"><span class="tag">${esc(s.level)}</span></div><h3>${esc(s.title)}</h3><small>${esc(s.artist)}</small></button>`).join(''):'<p class="em">Belum ada lagu. Klik “+ Lirik sendiri” untuk menambah, atau isi file songs.js.</p>'}
 
 /* ---------- Halaman belajar ---------- */
 const wd=t=>t.split(/([A-Za-z']+)/).map((p,i)=>i%2?`<button class="w">${esc(p)}</button>`:esc(p)).join('');
